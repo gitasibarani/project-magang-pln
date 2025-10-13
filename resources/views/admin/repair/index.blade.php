@@ -28,7 +28,7 @@
                     <thead>
                         <tr>
                             <th scope="col" style="text-align: center;width: 10%">NO</th>
-                            <th scope="col">KODE BARANG</th>
+                            <th scope="col">KODE</th>
                             <th scope="col">NAMA BARANG</th>
                             <th scope="col">TGL PERBAHARUAN</th>
                             <th scope="col">DIPERBAHARUI OLEH</th>
@@ -42,11 +42,11 @@
                             <tr>
                                 <td style="text-align: center;width: 10%">
                                     {{ ++$no + ($repairs->currentPage() - 1) * $repairs->perPage() }}</td>
-                                    <td>{{ $repair->product->product_code }}</td>
-                                    <td>{{ $repair->product->name }}</td>
-                                    <td>{{ TanggalID($repair->repaired_date) }}</td>
-                                    <td>{{ $repair->repaired_by}}</td>
-                                    <td>{{ $repair->description}}</td>
+                                <td>{{ $repair->product->product_code }}</td>
+                                <td>{{ $repair->product->name }}</td>
+                                <td>{{ TanggalID($repair->repaired_date) }}</td>
+                                <td>{{ $repair->repaired_by }}</td>
+                                <td>{{ $repair->description }}</td>
                                 <td style="text-align:center">
                                     <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal"
                                         data-bs-target="#pdfModal">
@@ -64,8 +64,7 @@
                                                         aria-label="Tutup"></button>
                                                 </div>
                                                 <div class="modal-body">
-                                                    <iframe
-                                                        src="{{ asset('/storage/repairs/' . $repair->document) }}"
+                                                    <iframe src="{{ asset('/storage/repairs/' . $repair->document) }}"
                                                         width="100%" height="600px" style="border: none;"></iframe>
                                                 </div>
                                             </div>
@@ -74,17 +73,17 @@
                                 </td>
                                 <td>
                                     @can('repairs.edit')
-                                        <a href="{{ route('admin.repair.edit', $repair->id) }}"
-                                            class="btn btn-sm btn-primary">
+                                        <a href="{{ route('admin.repair.edit', $repair->id) }}" class="btn btn-sm btn-primary">
                                             <i class="fa fa-pencil-alt"></i>
                                         </a>
                                     @endcan
 
                                     @can('products.delete')
-                                    <button onClick="Delete(this.id)" class="btn btn-sm btn-danger" id="{{ $repair->id }}">
-                                        <i class="fa fa-trash"></i>
-                                    </button>
-                                @endcan
+                                        <button onClick="Delete(this.id)" class="btn btn-sm btn-danger"
+                                            id="{{ $repair->id }}">
+                                            <i class="fa fa-trash"></i>
+                                        </button>
+                                    @endcan
                                 </td>
                             </tr>
                         @endforeach

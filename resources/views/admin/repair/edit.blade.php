@@ -5,17 +5,16 @@
         <div class="col-md-12">
             <div class="card">
                 <div class="card-header">
-                 <div class="card-title">{{ ucfirst(request()->segment(3)) }} {{ ucfirst(request()->segment(2)) }}</div>
+                    <div class="card-title">{{ ucfirst(request()->segment(3)) }} {{ ucfirst(request()->segment(2)) }}</div>
                 </div>
-                <form action="{{ route('admin.repair.update', $repair->id) }}" method="post"
-                    enctype="multipart/form-data">
+                <form action="{{ route('admin.repair.update', $repair->id) }}" method="post" enctype="multipart/form-data">
                     @csrf
                     @method('PUT')
-                   <div class="card-body">
+                    <div class="card-body">
                         <div class="row">
                             <div class="col-6">
                                 <div class="form-group">
-                                    <label for="email2">KODE BARANG</label>
+                                    <label for="email2">KODE</label>
                                     <select name="product_id" id="" class="form-control">
                                         <option value="">--PILIH--</option>
                                         @foreach ($products as $product)
@@ -37,7 +36,7 @@
                                 <div class="form-group">
                                     <label for="email2">TANGGAL PERBAHARUAN</label>
                                     <input type="date" value="{{ old('repaired_date', $repair->repaired_date) }}"
-                                    name="repaired_date"
+                                        name="repaired_date"
                                         class="form-control @error('repaired_date') is-invalid
 
                                         @enderror">
@@ -70,11 +69,11 @@
                                 <div class="form-group">
                                     <label for="description">KETERANGAN</label>
                                     <textarea name="description" id="description" cols="30" rows="5"
-                                    class="form-control @error('description') is-invalid @enderror">{{ old('description', $repair->description) }}</textarea>
+                                        class="form-control @error('description') is-invalid @enderror">{{ old('description', $repair->description) }}</textarea>
                                     @error('description')
-                                    <div class="invalid-feedback" style="display: block">
-                                        {{ $message }}
-                                    </div>
+                                        <div class="invalid-feedback" style="display: block">
+                                            {{ $message }}
+                                        </div>
                                     @enderror
                                 </div>
                             </div>
@@ -82,8 +81,7 @@
                             <div class="col-4">
                                 <div class="form-group">
                                     <label for="email2">DOKUMEN SERAH TERIMA</label>
-                                    <input type="file" name="document" class="form-control"
-                                        accept="application/pdf">
+                                    <input type="file" name="document" class="form-control" accept="application/pdf">
                                     @error('product_id')
                                         <div class="invalid-feedback" style="display: block">
                                             {{ $message }}
@@ -97,8 +95,8 @@
                             <button class="btn btn-success" type="submit"><i class="fas fa-paper-plane"></i>
                                 Submit</button>
                             <a href="{{ url()->previous() }}" class="btn btn-danger">
-                            <i class="fas fa-times"></i> Cancel
-                        </a>
+                                <i class="fas fa-times"></i> Cancel
+                            </a>
                         </div>
                     </div>
                 </form>

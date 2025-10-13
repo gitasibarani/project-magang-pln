@@ -1,8 +1,9 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\ScanController;
 use Illuminate\Support\Facades\Auth;
-
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('auth.login');
@@ -14,30 +15,44 @@ Route::prefix('admin')->group(function () {
 
     Route::group(['middleware' => 'auth'], function () {
 
-        //dashboard
+        // dashboard
         Route::get('/dashboard', [App\Http\Controllers\Admin\DashboardController::class, 'index'])->name('admin.dashboard.index');
-        //categories
+        // categories
         Route::resource('/category', App\Http\Controllers\Admin\CategoryController::class, ['except' => 'show', 'as' => 'admin']);
-        //permissions
+        // permissions
         Route::resource('/permission', App\Http\Controllers\Admin\PermissionController::class, ['except' => ['show', 'create', 'edit', 'update', 'delete'], 'as' => 'admin']);
-        //locations
+        // locations
         Route::resource('/location', App\Http\Controllers\Admin\LocationController::class, ['except' => 'show', 'as' => 'admin']);
-        //roles
+        // roles
         Route::resource('/role', App\Http\Controllers\Admin\RoleController::class, ['except' => 'show', 'as' => 'admin']);
-        //users
+        // users
         Route::resource('/user', App\Http\Controllers\Admin\UserController::class, ['except' => 'show', 'as' => 'admin']);
-        //repairs
+        // repairs
         Route::resource('/repair', App\Http\Controllers\Admin\RepairController::class, ['except' => 'show', 'as' => 'admin']);
-        //employees
+        // employees
         Route::resource('/employee', App\Http\Controllers\Admin\EmployeeController::class, ['except' => 'show', 'as' => 'admin']);
-        //products
+        // products
         Route::resource('/product', App\Http\Controllers\Admin\ProductController::class, ['except' => 'show', 'as' => 'admin']);
-        //print Qr
+        // print Qr
         Route::get('/product/{product}/print', [App\Http\Controllers\Admin\ProductController::class, 'print'])->name('admin.product.print');
-        //Hasil scan QR
-       Route::get('/admin/scan-view', [ScanController::class, 'show'])->name('admin.scan.view');
+        // tampilkan hasil scan QR
+        Route::get('/product/{id}/qrshow', [App\Http\Controllers\Admin\ProductController::class, 'qrshow'])->name('admin.product.qrshow');
+        // Hasil scan QR
+        Route::get('/scan', [ScanController::class, 'show'])->name('scan.show');
+        // Detail
+        Route::get('/product/{id}', [ProductController::class, 'show'])->name('admin.product.show');
 
+        // reports
+        Route::get('/report', [App\Http\Controllers\Admin\ReportController::class, 'index'])
+            ->name('admin.report.index');
 
+        Route::get('/report/print', [App\Http\Controllers\Admin\ReportController::class, 'print'])
+            ->name('admin.report.print');
+        // perpanjangan aset
+        Route::resource('/perpanjangan', App\Http\Controllers\Admin\PerpanjanganController::class, [
+            'except' => 'show',
+            'as' => 'admin',
+        ]);
 
     });
 });

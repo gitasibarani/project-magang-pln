@@ -28,7 +28,7 @@
                     <thead>
                         <tr>
                             <th scope="col" style="text-align: center;width: 10%">NO</th>
-                            <th scope="col">KODE BARANG</th>
+                            <th scope="col">KODE</th>
                             <th scope="col">LOKASI</th>
                             <th scope="col">NAMA PEGAWAI</th>
                             <th scope="col">TANGGAL PENYERAHAN</th>

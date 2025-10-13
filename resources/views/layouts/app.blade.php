@@ -106,7 +106,7 @@
                             <li class="nav-item {{ setActive('admin/product') }}">
                                 <a href="{{ route('admin.product.index') }}">
                                     <i class="fa fa-bars" aria-hidden="true"></i>
-                                    <p>Products</p>
+                                    <p>Asset & Inventory</p>
                                 </a>
                             </li>
                         @endcan
@@ -133,7 +133,15 @@
                             <li class="nav-item {{ setActive('admin/repair') }}">
                                 <a href="{{ route('admin.repair.index') }}">
                                     <i class="fas fa-wrench"></i>
-                                    <p>Repairs</p>
+                                    <p>Monitoring</p>
+                                </a>
+                            </li>
+                        @endcan
+                        @can('perpanjangan.index')
+                            <li class="nav-item {{ setActive('admin/perpanjangan') }}">
+                                <a href="{{ route('admin.perpanjangan.index') }}">
+                                    <i class="fas fa-wrench"></i>
+                                    <p>Perpanjang Aset</p>
                                 </a>
                             </li>
                         @endcan
@@ -185,6 +193,16 @@
                                         @endcan
                                     </ul>
                                 </div>
+                                @can('categories.index')
+                                <li class="nav-item {{ setActive('admin/category') }}">
+                                    <a href="{{ route('admin.report.index') }}">
+                                        <i class="fas fa-file-alt"></i>
+                                        <p>Laporan</p>
+                                    </a>
+                                </li>
+
+                                </li>
+                            @endcan
                             </li>
                         @endif
                     </ul>
@@ -245,13 +263,13 @@
                                     </form>
                                 </ul>
                             </li>
-                            <li class="nav-item topbar-icon dropdown hidden-caret">
+                            {{-- <li class="nav-item topbar-icon dropdown hidden-caret">
                                 <a class="nav-link dropdown-toggle" href="#" id="messageDropdown"
                                     role="button" data-bs-toggle="dropdown" aria-haspopup="true"
                                     aria-expanded="false">
                                     <i class="fa fa-envelope"></i>
                                 </a>
-                                <ul class="dropdown-menu messages-notif-box animated fadeIn"
+                                {{-- <ul class="dropdown-menu messages-notif-box animated fadeIn"
                                     aria-labelledby="messageDropdown">
                                     <li>
                                         <div class="dropdown-title d-flex justify-content-between align-items-center">
@@ -316,7 +334,7 @@
                                                 class="fa fa-angle-right"></i>
                                         </a>
                                     </li>
-                                </ul>
+                                </ul> --}}
                             </li>
                             <li class="nav-item topbar-icon dropdown hidden-caret">
                                 <a class="nav-link dropdown-toggle" href="#" id="notifDropdown" role="button"
@@ -384,7 +402,7 @@
                                     </li>
                                 </ul>
                             </li>
-                            <li class="nav-item topbar-icon dropdown hidden-caret">
+                            {{-- <li class="nav-item topbar-icon dropdown hidden-caret">
                                 <a class="nav-link" data-bs-toggle="dropdown" href="#" aria-expanded="false">
                                     <i class="fas fa-layer-group"></i>
                                 </a>
@@ -448,7 +466,7 @@
                                         </div>
                                     </div>
                                 </div>
-                            </li>
+                            </li> --}}
 
                             <li class="nav-item topbar-user dropdown hidden-caret">
                                 <a class="dropdown-toggle profile-pic" data-bs-toggle="dropdown" href="#"
@@ -467,9 +485,9 @@
                                         <li>
                                             <div class="user-box">
                                                 <div class="avatar-lg">
-                                                    <img src="{{ asset('assets/img/aeri.jpg') }}"
-                                                        alt="image profile" class="avatar-img rounded" />
-                                            </div>
+                                                    <img src="{{ asset('assets/img/aeri.jpg') }}" alt="image profile"
+                                                        class="avatar-img rounded" />
+                                                </div>
                                                 {{-- <div class="u-text">
                                                     <h4>Hizrian</h4>
                                                     <p class="text-muted">hello@example.com</p>
@@ -483,11 +501,11 @@
                                         </li>
                                         <li>
                                             <div class="dropdown-divider"></div>
-                                            <a class="dropdown-item" >My Profile</a>
-                                            <a class="dropdown-item" >My Balance</a>
-                                            <a class="dropdown-item" >Inbox</a>
+                                            <a class="dropdown-item">My Profile</a>
+                                            <a class="dropdown-item">My Balance</a>
+                                            <a class="dropdown-item">Inbox</a>
                                             <div class="dropdown-divider"></div>
-                                            <a class="dropdown-item" >Account Setting</a>
+                                            <a class="dropdown-item">Account Setting</a>
                                             <div class="dropdown-divider"></div>
                                             <a class="dropdown-item" href="{{ route('logout') }}"
                                                 style="cursor: pointer"
@@ -533,7 +551,7 @@
                         @php
                             use Illuminate\Support\Str;
 
-                           $segments = request()->segments();
+                            $segments = request()->segments();
 
                             $url = '';
                         @endphp

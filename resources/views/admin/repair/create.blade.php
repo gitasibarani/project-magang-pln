@@ -13,7 +13,7 @@
                         <div class="row">
                             <div class="col-6">
                                 <div class="form-group">
-                                    <label for="email2">KODE BARANG</label>
+                                    <label for="email2">KODE</label>
                                     <select name="product_id" id="" class="form-control">
                                         <option value="">--PILIH--</option>
                                         @foreach ($products as $product)
@@ -77,8 +77,7 @@
                             <div class="col-4">
                                 <div class="form-group">
                                     <label for="email2">DOKUMEN SERAH TERIMA</label>
-                                    <input type="file" name="document" class="form-control"
-                                        accept="application/pdf">
+                                    <input type="file" name="document" class="form-control" accept="application/pdf">
                                     @error('product_id')
                                         <div class="invalid-feedback" style="display: block">
                                             {{ $message }}
@@ -92,8 +91,8 @@
                             <button class="btn btn-success" type="submit"><i class="fas fa-paper-plane"></i>
                                 Submit</button>
                             <a href="{{ url()->previous() }}" class="btn btn-danger">
-                            <i class="fas fa-times"></i> Cancel
-                        </a>
+                                <i class="fas fa-times"></i> Cancel
+                            </a>
                         </div>
                     </div>
                 </form>

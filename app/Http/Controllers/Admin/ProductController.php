@@ -8,19 +8,14 @@ use App\Models\Product;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use Milon\Barcode\DNS1D;
-use SimpleSoftwareIO\QrCode\Facades\QrCode;
-
 
 class ProductController extends Controller
 {
-
     public function print(Product $product)
     {
 
         return view('admin.product.print', compact('product'));
     }
-
 
     // public function printQr($id)
     // {
@@ -41,15 +36,17 @@ class ProductController extends Controller
     public function index()
     {
         $products = Product::latest()->when(request()->q, function ($products) {
-            $products = $products->where('name', 'like', '%' . request()->q . '%');
+            $products = $products->where('name', 'like', '%'.request()->q.'%');
 
         })->paginate(10);
+
         return view('admin.product.index', compact('products'));
     }
 
     public function create()
     {
         $categories = Category::all();
+
         return view('admin.product.create', compact('categories'));
     }
 
@@ -61,8 +58,8 @@ class ProductController extends Controller
             'image' => 'required|mimes:png,jpg,jpeg|max:4600',
             'expiration_date' => ['required', 'date', 'after:today'],
             'status' => 'required',
-        ],  [
-            'expiration_date.after' => 'Tanggal harus lebih dari hari ini.'
+        ], [
+            'expiration_date.after' => 'Tanggal harus lebih dari hari ini.',
         ]);
         $image = $request->file('image');
         $image->storeAs('products', $image->hashName(), 'public');
@@ -70,12 +67,12 @@ class ProductController extends Controller
         $year = $today->year;
         $month = $today->month;
         $randomNumber = str_pad(random_int(0, 9999), 4, '0', STR_PAD_LEFT);
-        $product_code = 'BRG-' . $year . $month . $randomNumber;
+        $product_code = 'BRG-'.$year.$month.$randomNumber;
         $products = Product::create([
             'product_code' => $product_code,
             'name' => $request->input('name'),
             'category_id' => $request->input('category_id'),
-            //'barcode' => $barcode_value,
+            // 'barcode' => $barcode_value,
             'barcode' => strtoupper($product_code),
             'image' => $image->hashName(),
             'user_id' => auth()->user()->id,
@@ -84,10 +81,10 @@ class ProductController extends Controller
             'status' => $request->input('status'),
         ]);
         if ($products) {
-            //redirect dengan pesan sukses
+            // redirect dengan pesan sukses
             return redirect()->route('admin.product.index')->with(['success' => 'Data Berhasil Disimpan!']);
         } else {
-            //redirect dengan pesan error
+            // redirect dengan pesan error
             return redirect()->route('admin.product.index')->with(['error' => 'Data Gagal Disimpan!']);
         }
     }
@@ -95,6 +92,7 @@ class ProductController extends Controller
     public function edit(Product $product)
     {
         $categories = Category::all();
+
         return view('admin.product.edit', compact('categories', 'product'));
     }
 
@@ -105,12 +103,12 @@ class ProductController extends Controller
             'category_id' => 'required',
             'expiration_date' => ['required', 'date', 'after:today'],
             'status' => 'required',
-        ],  [
-            'expiration_date.after' => 'Tanggal harus lebih dari hari ini.'
+        ], [
+            'expiration_date.after' => 'Tanggal harus lebih dari hari ini.',
         ]);
 
         $product = Product::findOrFail($product->id);
-        if ($request->file('image') == "") {
+        if ($request->file('image') == '') {
             $product->update([
                 'product_code' => $request->input('product_code'),
                 'name' => $request->input('name'),
@@ -124,7 +122,7 @@ class ProductController extends Controller
                 'image' => 'required|mimes:png,jpg,jpeg|max:4600',
             ]);
             $image = $request->file('image');
-            Storage::disk('public')->delete('products/' . basename($product->image));
+            Storage::disk('public')->delete('products/'.basename($product->image));
             $image->storeAs('products', $image->hashName(), 'public');
             $product->update([
                 'image' => $image->hashName(),
@@ -137,10 +135,10 @@ class ProductController extends Controller
             ]);
         }
         if ($product) {
-            //redirect dengan pesan sukses
+            // redirect dengan pesan sukses
             return redirect()->route('admin.product.index')->with(['success' => 'Data Berhasil Diupdate!']);
         } else {
-            //redirect dengan pesan error
+            // redirect dengan pesan error
             return redirect()->route('admin.product.index')->with(['error' => 'Data Gagal Diupdate!']);
         }
     }
@@ -148,17 +146,31 @@ class ProductController extends Controller
     public function destroy($id)
     {
         $product = Product::findOrFail($id);
-        $image = Storage::disk('public')->delete('products/' . basename($product->image));
+        $image = Storage::disk('public')->delete('products/'.basename($product->image));
         $product->delete();
 
         if ($product) {
             return response()->json([
-                'status' => 'success'
+                'status' => 'success',
             ]);
         } else {
             return response()->json([
-                'status' => 'error'
+                'status' => 'error',
             ]);
         }
+    }
+
+    public function show($id)
+    {
+        $product = Product::with(['repairs', 'category', 'user'])->findOrFail($id);
+
+        return view('admin.product.show', compact('product'));
+    }
+
+    public function qrshow($id)
+    {
+        $product = Product::with(['repairs', 'category', 'user'])->findOrFail($id);
+
+        return view('admin.product.qrshow', compact('product'));
     }
 }

@@ -32,10 +32,13 @@
                         </div>
                         <div class="col col-stats ms-3 ms-sm-0">
                             <div class="numbers">
-                                <p class="card-category">Locations</p>
-                                <h4 class="card-title">{{ App\Models\Locations::count() ?? '0' }}</h4>
+                                <p class="card-category">Aset Aktif</p>
+                                <h4 class="card-title">
+                                    {{ \App\Models\Product::where('status', 'active')->count() ?? '0' }}
+                                </h4>
                             </div>
                         </div>
+
                     </div>
                 </div>
             </div>
@@ -70,7 +73,7 @@
                         </div>
                         <div class="col col-stats ms-3 ms-sm-0">
                             <div class="numbers">
-                                <p class="card-category">Products</p>
+                                <p class="card-category">Total Aset</p>
                                 <h4 class="card-title">{{ App\Models\Product::count() ?? '0' }}</h4>
                             </div>
                         </div>
@@ -79,34 +82,35 @@
             </div>
         </div>
     </div>
-    @if($expiringProducts->count())
-    <div class="card shadow-sm border-left-warning mb-4">
-        <div class="card-body">
-            <h5 class="mb-3" style="color: #0c0c0c; font-weight: ;">
-                ⚠️ Daftar Barang yang Akan Expired (Kurang dari 30 hari)
-            </h5>
+    @if ($expiringProducts->count())
+        <div class="card shadow-sm border-left-warning mb-4">
+            <div class="card-body">
+                <h5 class="mb-3" style="color: #0c0c0c; font-weight: ;">
+                    ⚠️ Daftar Barang yang Akan Expired (Kurang dari 30 hari)
+                </h5>
 
-            <div class="d-flex flex-wrap gap-3">
-                @php
-                    $colors = ['#f8d7da', '#d1ecf1', '#d4edda', '#fff3cd', '#e2e3e5'];
-                @endphp
-
-                @foreach($expiringProducts as $product)
+                <div class="d-flex flex-wrap gap-3">
                     @php
-                        $color = $colors[$loop->index % count($colors)];
+                        $colors = ['#f8d7da', '#d1ecf1', '#d4edda', '#fff3cd', '#e2e3e5'];
                     @endphp
-                    <div class="p-3 rounded shadow-sm" style="background-color: {{ $color }}; min-width: 1000px;">
-                        <strong>{{ $product->name }}</strong><br>
-                        <small class="text-muted">
-                            📅 Expired: {{ \Carbon\Carbon::parse($product->expiration_date)->format('d M Y') }}
-                        </small>
-                        <div class="mt-2">
-                            <span class="badge bg-warning text-dark">Segera Expired</span>
+
+                    @foreach ($expiringProducts as $product)
+                        @php
+                            $color = $colors[$loop->index % count($colors)];
+                        @endphp
+                        <div class="p-3 rounded shadow-sm"
+                            style="background-color: {{ $color }}; min-width: 1000px;">
+                            <strong>{{ $product->name }}</strong><br>
+                            <small class="text-muted">
+                                📅 Expired: {{ \Carbon\Carbon::parse($product->expiration_date)->format('d M Y') }}
+                            </small>
+                            <div class="mt-2">
+                                <span class="badge bg-warning text-dark">Segera Expired</span>
+                            </div>
                         </div>
-                    </div>
-                @endforeach
+                    @endforeach
+                </div>
             </div>
         </div>
-    </div>
-@endif
+    @endif
 @endsection

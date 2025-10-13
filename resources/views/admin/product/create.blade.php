@@ -75,7 +75,7 @@
                                         <option value="expired" {{ old('status') == 'expired' ? 'selected' : '' }}>EXPIRED
                                         </option>
                                         <option value="disposed" {{ old('status') == 'disposed' ? 'selected' : '' }}>
-                                            PEMUSNAHAN</option>
+                                            TIDAK AKTIF</option>
                                     </select>
 
                                 </div>
