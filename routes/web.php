@@ -48,6 +48,7 @@ Route::prefix('admin')->group(function () {
 
         Route::get('/report/print', [App\Http\Controllers\Admin\ReportController::class, 'print'])
             ->name('admin.report.print');
+
         // perpanjangan aset
         Route::resource('/perpanjangan', App\Http\Controllers\Admin\PerpanjanganController::class, [
             'except' => 'show',
