@@ -39,7 +39,7 @@
             <div class="card-header">
                 <h5 class="mb-0"><i class="fas fa-filter"></i> Filter Data</h5>
             </div>
-            <div class="card-body">
+            <div class="card-body" id="filterBody">
                 <form method="GET" action="{{ route('admin.report.index') }}" id="filterForm">
                     <div class="row">
                         <div class="col-md-3">
@@ -140,7 +140,7 @@
                     </div>
 
                     <div class="row mt-3">
-                        <div class="col-md-12">
+                        <div class="col-md-12 d-flex gap-2">
                             <button type="submit" class="btn btn-primary">
                                 <i class="fas fa-search"></i> Terapkan Filter
                             </button>
@@ -207,7 +207,11 @@
             </div>
         @endif
 
-        <div class="d-flex justify-content-end mb-3">
+        <div class="d-flex justify-content-end mb-3 gap-2">
+            <button id="toggleFilters" class="btn btn-light">
+                <i class="fas fa-chevron-down"></i> Toggle Filter
+            </button>
+
             <a href="{{ route('admin.report.print', request()->query()) }}" target="_blank"
                 class="btn btn-outline-primary">
                 <i class="fas fa-print"></i> Print Laporan

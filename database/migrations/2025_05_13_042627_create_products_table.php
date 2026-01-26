@@ -19,6 +19,7 @@ return new class extends Migration
             $table->foreignId('category_id')->references('id')->on('categories')->onDelete('cascade');
             $table->foreignId('user_id')->references('id')->on('users')->onDelete('cascade');
             $table->string('image');
+            $table->string('price');
             $table->date('date_product_add')->nullable();
             $table->date('expiration_date')->nullable();
             $table->enum('status', ['active', 'disposed', 'expired'])->default('active');

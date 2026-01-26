@@ -42,6 +42,10 @@
                     </td>
                 </tr>
                 <tr>
+                    <th>Nama Barang</th>
+                    <td>{{ $product->price }}</td>
+                </tr>
+                <tr>
                     <th>Gambar</th>
                     <td>
                         <img src="{{ $product->image }}" alt="{{ $product->name }}" width="150px">

@@ -8,6 +8,10 @@ use App\Models\Product;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Maatwebsite\Excel\Facades\Excel;
+use App\Imports\ProductsImport;
+use Illuminate\Support\Facades\Log;
+use App\Exports\ProductsTemplateExport;
 
 class ProductController extends Controller
 {
@@ -35,7 +39,7 @@ class ProductController extends Controller
 
     public function index()
     {
-        $products = Product::latest()->when(request()->q, function ($products) {
+        $products = Product::oldest()->when(request()->q, function ($products) {
             $products = $products->where('name', 'like', '%'.request()->q.'%');
 
         })->paginate(10);
@@ -79,6 +83,7 @@ class ProductController extends Controller
             'date_product_add' => $today,
             'expiration_date' => $request->input('expiration_date'),
             'status' => $request->input('status'),
+            'price' => $request->input('price'),
         ]);
         if ($products) {
             // redirect dengan pesan sukses
@@ -116,6 +121,7 @@ class ProductController extends Controller
                 'user_id' => auth()->user()->id,
                 'expiration_date' => $request->input('expiration_date'),
                 'status' => $request->input('status'),
+                'price' => $request->input('price'),
             ]);
         } else {
             $this->validate($request, [
@@ -132,6 +138,7 @@ class ProductController extends Controller
                 'user_id' => auth()->user()->id,
                 'expiration_date' => $request->input('expiration_date'),
                 'status' => $request->input('status'),
+                'price' => $request->input('price'),
             ]);
         }
         if ($product) {
@@ -172,5 +179,71 @@ class ProductController extends Controller
         $product = Product::with(['repairs', 'category', 'user'])->findOrFail($id);
 
         return view('admin.product.qrshow', compact('product'));
+    }
+
+    /**
+     * Show import form for products
+     */
+    public function showImportForm()
+    {
+        return view('admin.product.import');
+    }
+
+    /**
+     * Download Excel template for products
+     */
+    public function downloadTemplate()
+    {
+        return Excel::download(new ProductsTemplateExport(), 'products-template.xlsx');
+    }
+
+    /**
+     * Handle import file upload (Excel)
+     */
+    public function importProcess(Request $request)
+    {
+        $this->validate($request, [
+            'file' => 'required|mimes:xlsx,xls,csv',
+        ]);
+
+        $file = $request->file('file');
+
+        // store uploaded file temporarily to storage/app/imports
+        $path = $file->store('imports');
+
+        $import = new ProductsImport(auth()->id());
+
+        try {
+            Log::info('Starting products import', ['path' => $path, 'user_id' => auth()->id(), 'filename' => $file->getClientOriginalName()]);
+
+            // Use the uploaded file directly to avoid storage/path issues
+            // Maatwebsite Excel accepts UploadedFile or a file path. Pass the uploaded file object.
+            Excel::import($import, $file);
+
+            Log::info('Products import finished successfully', ['path' => $path, 'user_id' => auth()->id()]);
+            return redirect()->route('admin.product.index')->with('success', 'Import berhasil!');
+
+        } catch (\Maatwebsite\Excel\Validators\ValidationException $e) {
+            Log::warning('Products import validation failed', ['path' => $path, 'failures' => $e->failures()]);
+            $failures = $e->failures();
+            $failureDetails = array_map(function ($f) {
+                return [
+                    'row' => $f->row(),
+                    'errors' => $f->errors(),
+                    'values' => $f->values(),
+                ];
+            }, $failures);
+            return redirect()->back()->with('error', 'Import gagal: ada baris yang tidak valid.')->with('import_failures', $failureDetails);
+
+        } catch (\Exception $e) {
+            Log::error('Products import error', [
+                'message' => $e->getMessage(),
+                'file' => $e->getFile(),
+                'line' => $e->getLine(),
+                'path' => $path,
+                'trace' => $e->getTraceAsString(),
+            ]);
+            return redirect()->back()->with('error', 'Import gagal: ' . $e->getMessage());
+        }
     }
 }

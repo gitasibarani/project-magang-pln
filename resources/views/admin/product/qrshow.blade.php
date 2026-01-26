@@ -210,6 +210,11 @@
             </div>
 
             <div class="info-item">
+                <div class="info-label">Harga Barang</div>
+                <div class="info-value">{{ $product->price }}</div>
+            </div>
+
+            <div class="info-item">
                 <div class="info-label">Ditambahkan Oleh</div>
                 <div class="info-value">{{ $product->user->name ?? '-' }}</div>
             </div>

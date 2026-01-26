@@ -51,34 +51,47 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-4">
-                                <div class="form-group">
-                                    <label for="email2">EXPIRED BARANG</label>
-                                    <input type="date" name="expiration_date"
-                                        class="form-control @error('expiration_date') is-invalid @enderror"
-                                        value="{{ old('expiration_date') }}">
-                                    @error('expiration_date')
-                                        <div class="invalid-feedback" style="display: block">
-                                            {{ $message }}
-                                        </div>
-                                    @enderror
-                                </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-4">
+                            <div class="form-group">
+                                <label for="email2">EXPIRED BARANG</label>
+                                <input type="date" name="expiration_date"
+                                    class="form-control @error('expiration_date') is-invalid @enderror"
+                                    value="{{ old('expiration_date') }}">
+                                @error('expiration_date')
+                                    <div class="invalid-feedback" style="display: block">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
                             </div>
-                            <div class="col-4">
-                                <div class="form-group">
-                                    <label for="password">STATUS</label>
-                                    <select name="status" id="" class="form-control">
-                                        <option value="">--PILIH--</option>
-                                        <option value="active" {{ old('status') == 'active' ? 'selected' : '' }}>AKTIF
-                                        </option>
-                                        <option value="expired" {{ old('status') == 'expired' ? 'selected' : '' }}>EXPIRED
-                                        </option>
-                                        <option value="disposed" {{ old('status') == 'disposed' ? 'selected' : '' }}>
-                                            TIDAK AKTIF</option>
-                                    </select>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-group">
+                                <label for="password">STATUS</label>
+                                <select name="status" id="" class="form-control">
+                                    <option value="">--PILIH--</option>
+                                    <option value="active" {{ old('status') == 'active' ? 'selected' : '' }}>AKTIF
+                                    </option>
+                                    <option value="expired" {{ old('status') == 'expired' ? 'selected' : '' }}>EXPIRED
+                                    </option>
+                                    <option value="disposed" {{ old('status') == 'disposed' ? 'selected' : '' }}>
+                                        TIDAK AKTIF</option>
+                                </select>
 
-                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-group">
+                                <label for="email2">Harga Barang</label>
+                                <input type="text" name="price"
+                                    class="form-control @error('name') is-invalid @enderror" value="{{ old('price') }}"
+                                    placeholder="Masukkan Harga barang">
+                                @error('price')
+                                    <div class="invalid-feedback" style="display: block">
+                                        {{ $message }}
+                                    </div>
+                                @enderror
                             </div>
 
                         </div>

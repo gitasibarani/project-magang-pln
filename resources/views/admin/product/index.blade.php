@@ -3,13 +3,17 @@
 @section('content')
     <div class="card">
         <div class="card-header">
-            <form action="{{ route('admin.role.index') }}" method="GET">
+            <form action="{{ route('admin.product.index') }}" method="GET">
                 <div class="form-group">
                     <div class="input-group mb-3">
                         @can('products.create')
                             <div class="input-group-prepend">
                                 <a href="{{ route('admin.product.create') }}" class="btn btn-primary" style="padding-top: 10px;"><i
                                         class="fa fa-plus-circle"></i> TAMBAH</a>
+                            </div>
+                            <div class="input-group-prepend" style="margin-left:8px;">
+                                <a href="{{ route('admin.product.import') }}" class="btn btn-secondary"
+                                    style="padding-top: 10px;"><i class="fa fa-file-import"></i> IMPORT</a>
                             </div>
                         @endcan
                         <input type="text" class="form-control" name="q"

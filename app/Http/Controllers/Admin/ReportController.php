@@ -158,6 +158,33 @@ class ReportController extends Controller
             $query->where('status', $request->status);
         }
 
+        // Support the same quick date filters as index()
+        if ($request->filled('date_filter')) {
+            $dateFilter = $request->date_filter;
+
+            switch ($dateFilter) {
+                case 'today':
+                    $query->whereDate('created_at', today());
+                    break;
+                case 'yesterday':
+                    $query->whereDate('created_at', today()->subDay());
+                    break;
+                case 'this_week':
+                    $query->whereBetween('created_at', [
+                        now()->startOfWeek(),
+                        now()->endOfWeek(),
+                    ]);
+                    break;
+                case 'this_month':
+                    $query->whereMonth('created_at', now()->month)
+                        ->whereYear('created_at', now()->year);
+                    break;
+                case 'this_year':
+                    $query->whereYear('created_at', now()->year);
+                    break;
+            }
+        }
+
         if ($request->filled('start_date') && $request->filled('end_date')) {
             $query->whereBetween('created_at', [
                 $request->start_date.' 00:00:00',
@@ -173,4 +200,6 @@ class ReportController extends Controller
 
         return view('admin.report.print', compact('reports', 'total', 'active', 'expired'));
     }
+
+    // CSV export removed per user request
 }

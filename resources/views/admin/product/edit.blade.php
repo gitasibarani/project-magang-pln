@@ -99,6 +99,20 @@
                                 </div>
                             </div>
 
+                            <div class="col-4">
+                                <div class="form-group">
+                                    <label for="email2">HARGA BARANG</label>
+                                    <input type="text" name="price"
+                                        class="form-control @error('price') is-invalid @enderror"
+                                        value="{{ old('price', $product->price) }}" placeholder="Masukkan Harga barang">
+                                    @error('price')
+                                        <div class="invalid-feedback" style="display: block">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+                                </div>
+                            </div>
+
                         </div>
                     </div>
                     <div class="card-action">

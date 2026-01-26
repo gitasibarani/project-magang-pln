@@ -82,8 +82,77 @@
             </div>
         </div>
     </div>
+    <div class="card shadow-sm border-left-warning mb-4">
+        <div class="card-body">
+            <h5 class="mb-3" style="color: #0c0c0c; font-weight: ;">
+                Ringkasan Aset
+            </h5>
+
+            @if (isset($labels) && count($labels))
+                <div class="row">
+                    <div class="col-md-6">
+                        <canvas id="expiryCategoryChart" height="200"></canvas>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="list-group">
+                            @foreach ($labels as $i => $label)
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong>{{ $label }}</strong>
+                                    </div>
+                                    <span class="badge bg-primary ms-2">{{ $counts[$i] }}</span>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+
+                <script>
+                    document.addEventListener('DOMContentLoaded', function() {
+                        const ctx = document.getElementById('expiryCategoryChart').getContext('2d');
+                        const labels = @json($labels);
+                        const data = @json($counts);
+                        const total = data.reduce((sum, v) => sum + v, 0) || 1;
+
+                        const bgColors = [
+                            '#4e73df', '#1cc88a', '#36b9cc', '#f6c23e', '#e74a3b', '#858796', '#5a5c69', '#20c997'
+                        ];
+
+                        new Chart(ctx, {
+                            type: 'doughnut',
+                            data: {
+                                labels: labels,
+                                datasets: [{
+                                    data: data,
+                                    backgroundColor: bgColors.slice(0, labels.length),
+                                    hoverOffset: 8
+                                }]
+                            },
+                            options: {
+                                plugins: {
+                                    tooltip: {
+                                        callbacks: {
+                                            label: function(context) {
+                                                const value = context.parsed;
+                                                const percent = ((value / total) * 100).toFixed(1);
+                                                return `${context.label}: ${value} (${percent}%)`;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        });
+                    });
+                </script>
+            @else
+                <div class="text-center text-muted">Tidak ada barang yang akan expired dalam 30 hari.</div>
+            @endif
+
+        </div>
+    </div>
+
     @if ($expiringProducts->count())
-        <div class="card shadow-sm border-left-warning mb-4">
+        <div class="card mt-4 shadow-sm border-left-warning">
             <div class="card-body">
                 <h5 class="mb-3" style="color: #0c0c0c; font-weight: ;">
                     ⚠️ Daftar Barang yang Akan Expired (Kurang dari 30 hari)
@@ -113,4 +182,5 @@
             </div>
         </div>
     @endif
+
 @endsection
