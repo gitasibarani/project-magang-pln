@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <title>Cetak QR Code</title>
     <style>
@@ -20,16 +21,18 @@
         }
     </style>
 </head>
+
 <body>
     <h2>QR Code Produk: {{ $product->name }}</h2>
     <p>Kode: {{ $product->product_code }}</p>
 
     <div>
-        {!! QrCode::size(200)->generate($product->product_code) !!}
+        {!! QrCode::encoding('UTF-8')->size(200)->generate(route('admin.product.qrshow', $product->id)) !!}
     </div>
 
     <div class="no-print">
         <button onclick="window.print()">Cetak Sekarang</button>
     </div>
 </body>
+
 </html>

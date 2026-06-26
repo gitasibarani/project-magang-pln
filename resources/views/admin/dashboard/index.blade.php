@@ -32,7 +32,7 @@
                         </div>
                         <div class="col col-stats ms-3 ms-sm-0">
                             <div class="numbers">
-                                <p class="card-category">Aset Aktif</p>
+                                <p class="card-category">Asset Active</p>
                                 <h4 class="card-title">
                                     {{ \App\Models\Product::where('status', 'active')->count() ?? '0' }}
                                 </h4>
@@ -73,7 +73,7 @@
                         </div>
                         <div class="col col-stats ms-3 ms-sm-0">
                             <div class="numbers">
-                                <p class="card-category">Total Aset</p>
+                                <p class="card-category">Total Inventory</p>
                                 <h4 class="card-title">{{ App\Models\Product::count() ?? '0' }}</h4>
                             </div>
                         </div>

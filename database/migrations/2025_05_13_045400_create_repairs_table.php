@@ -15,6 +15,11 @@ return new class extends Migration
         Schema::create('repairs', function (Blueprint $table) {
             $table->id();
             $table->foreignId('product_id')->references('id')->on('products')->onDelete('cascade');
+            $tabel->enum('condition',
+            ['normal',
+            'rusak_ringan',
+            'rusak_sedang',
+            'rusak_berat'])->after('product_id');
             $table->date('repaired_date');
             $table->string('repaired_by');
             $table->text('description');

@@ -85,7 +85,7 @@
                                 <span class="sidebar-mini-icon">
                                     <i class="fa fa-ellipsis-h"></i>
                                 </span>
-                                <h4 class="text-section">MAIN DATA</h4>
+                                <h4 class="text-section">MAIN MENU</h4>
                             </li>
                         @endif
                         @can('categories.index')
@@ -128,14 +128,14 @@
                                 <span class="sidebar-mini-icon">
                                     <i class="fa fa-ellipsis-h"></i>
                                 </span>
-                                <h4 class="text-section">TRANSACTIONS</h4>
+                                <h4 class="text-section">MANAGEMENT</h4>
                             </li>
                         @endif
                         @can('repairs.index')
                             <li class="nav-item {{ setActive('admin/repair') }}">
                                 <a href="{{ route('admin.repair.index') }}">
                                     <i class="fas fa-wrench"></i>
-                                    <p>Monitoring</p>
+                                    <p>Asset Monitoring</p>
                                 </a>
                             </li>
                         @endcan
@@ -143,7 +143,7 @@
                             <li class="nav-item {{ setActive('admin/perpanjangan') }}">
                                 <a href="{{ route('admin.perpanjangan.index') }}">
                                     <i class="fas fa-wrench"></i>
-                                    <p>Perpanjang Aset</p>
+                                    <p>Asset Renewal</p>
                                 </a>
                             </li>
                         @endcan

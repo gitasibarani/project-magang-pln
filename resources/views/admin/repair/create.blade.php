@@ -78,7 +78,7 @@
                                 <div class="form-group">
                                     <label for="email2">DOKUMEN SERAH TERIMA</label>
                                     <input type="file" name="document" class="form-control" accept="application/pdf">
-                                    @error('product_id')
+                                    @error('document')
                                         <div class="invalid-feedback" style="display: block">
                                             {{ $message }}
                                         </div>

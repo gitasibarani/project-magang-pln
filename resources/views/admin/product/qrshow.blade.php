@@ -222,8 +222,8 @@
             <div class="info-item">
                 <div class="info-label">Gambar</div>
                 <div class="info-value">
-                    @if ($product->image && file_exists(public_path('uploads/' . $product->image)))
-                        <img src="{{ asset('storage/products/' . $product->image) }}" width="100">
+                    @if ($product->image)
+                        <img src="{{ $product->image }}" width="100" alt="{{ $product->name }}">
                     @else
                         <em>Tidak ada gambar</em>
                     @endif

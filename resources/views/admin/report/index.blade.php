@@ -35,18 +35,32 @@
         </div>
 
         {{-- Filter --}}
-        <div class="card mb-6 filter-card">
-            <div class="card-header">
-                <h5 class="mb-0"><i class="fas fa-filter"></i> Filter Data</h5>
-            </div>
-            <div class="card-body" id="filterBody">
-                <form method="GET" action="{{ route('admin.report.index') }}" id="filterForm">
-                    <div class="row">
-                        <div class="col-md-3">
-                            <div class="form-group">
-                                <label for="category_id">Kategori:</label>
-                                <select name="category_id" id="category_id" class="form-control">
-                                    <option value="">-- Semua Kategori --</option>
+        @php
+            $categories = $categories ?? collect();
+            $locations = $locations ?? collect();
+        @endphp
+
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+            <button class="btn btn-primary btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#filterContent"
+                aria-expanded="false" aria-controls="filterContent">
+                <i class="fas fa-filter me-1"></i> Filter
+            </button>
+            <a href="{{ route('admin.report.print', request()->query()) }}" target="_blank"
+                class="btn btn-outline-primary btn-sm">
+                <i class="fas fa-print me-1"></i> Print
+            </a>
+        </div>
+
+        <div class="collapse {{ request()->hasAny(['category_id', 'location_id', 'status', 'date_filter', 'start_date', 'end_date']) ? 'show' : '' }}"
+            id="filterContent">
+            <div class="card mb-4 filter-card shadow-sm">
+                <div class="card-body py-3">
+                    <form method="GET" action="{{ route('admin.report.index') }}" id="filterForm">
+                        <div class="row gx-3 gy-3 align-items-end">
+                            <div class="col-lg-2 col-md-4 col-sm-6">
+                                <label class="form-label mb-1" for="category_id">Kategori</label>
+                                <select name="category_id" id="category_id" class="form-select form-select-sm">
+                                    <option value="">Semua Kategori</option>
                                     @foreach ($categories as $category)
                                         <option value="{{ $category->id }}"
                                             {{ request('category_id') == $category->id ? 'selected' : '' }}>
@@ -55,28 +69,24 @@
                                     @endforeach
                                 </select>
                             </div>
-                        </div>
 
-                        <div class="col-md-3">
-                            <div class="form-group">
-                                <label for="location_id">Lokasi:</label>
-                                <select name="location_id" id="location_id" class="form-control">
-                                    <option value="">-- Semua Lokasi --</option>
+                            <div class="col-lg-2 col-md-4 col-sm-6">
+                                <label class="form-label mb-1" for="location_id">Lokasi</label>
+                                <select name="location_id" id="location_id" class="form-select form-select-sm">
+                                    <option value="">Semua Lokasi</option>
                                     @foreach ($locations as $location)
                                         <option value="{{ $location->id }}"
                                             {{ request('location_id') == $location->id ? 'selected' : '' }}>
-                                            {{ $location->name }}
+                                            {{ $location->locationName }}
                                         </option>
                                     @endforeach
                                 </select>
                             </div>
-                        </div>
 
-                        <div class="col-md-3">
-                            <div class="form-group">
-                                <label for="status">Status:</label>
-                                <select name="status" id="status" class="form-control">
-                                    <option value="">-- Semua Status --</option>
+                            <div class="col-lg-2 col-md-4 col-sm-6">
+                                <label class="form-label mb-1" for="status">Status</label>
+                                <select name="status" id="status" class="form-select form-select-sm">
+                                    <option value="">Semua Status</option>
                                     <option value="active" {{ request('status') == 'active' ? 'selected' : '' }}>
                                         Aktif
                                     </option>
@@ -85,13 +95,11 @@
                                     </option>
                                 </select>
                             </div>
-                        </div>
 
-                        <div class="col-md-3">
-                            <div class="form-group">
-                                <label for="date_filter">Periode:</label>
-                                <select name="date_filter" id="date_filter" class="form-control">
-                                    <option value="">-- Semua Waktu --</option>
+                            <div class="col-lg-2 col-md-4 col-sm-6">
+                                <label class="form-label mb-1" for="date_filter">Periode</label>
+                                <select name="date_filter" id="date_filter" class="form-select form-select-sm">
+                                    <option value="">Semua Waktu</option>
                                     <option value="today" {{ request('date_filter') == 'today' ? 'selected' : '' }}>
                                         Hari Ini
                                     </option>
@@ -117,39 +125,39 @@
                                     </option>
                                 </select>
                             </div>
-                        </div>
-                    </div>
 
-                    {{-- Custom Date Range --}}
-                    <div class="row" id="customDateRange"
-                        style="display: {{ request('start_date') || request('end_date') ? 'flex' : 'none' }};">
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label for="start_date">Dari Tanggal:</label>
-                                <input type="date" name="start_date" id="start_date" class="form-control"
-                                    value="{{ request('start_date') }}">
+                            <div class="col-lg-2 col-md-4 col-sm-4">
+                                <div class="d-grid gap-2">
+                                    <button type="submit" class="btn btn-primary btn-sm">
+                                        <i class="fas fa-search me-1"></i> Terapkan
+                                    </button>
+                                </div>
+
+                            </div>
+
+                            <div class="col-lg-2 col-md-4 col-sm-4">
+                                <div class="d-grid gap-2">
+                                    <a href="{{ route('admin.report.index') }}" class="btn btn-secondary btn-sm">
+                                        <i class="fas fa-redo me-1"></i> Reset
+                                    </a>
+                                </div>
                             </div>
                         </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label for="end_date">Sampai Tanggal:</label>
-                                <input type="date" name="end_date" id="end_date" class="form-control"
+
+                        <div class="row mt-3">
+                            <div class="col-lg-3 col-md-6">
+                                <label class="form-label mb-1" for="start_date">Dari Tanggal</label>
+                                <input type="date" name="start_date" id="start_date" class="form-control form-control-sm"
+                                    value="{{ request('start_date') }}">
+                            </div>
+                            <div class="col-lg-3 col-md-6">
+                                <label class="form-label mb-1" for="end_date">Sampai Tanggal</label>
+                                <input type="date" name="end_date" id="end_date" class="form-control form-control-sm"
                                     value="{{ request('end_date') }}">
                             </div>
                         </div>
-                    </div>
-
-                    <div class="row mt-3">
-                        <div class="col-md-12 d-flex gap-2">
-                            <button type="submit" class="btn btn-primary">
-                                <i class="fas fa-search"></i> Terapkan Filter
-                            </button>
-                            <a href="{{ route('admin.report.index') }}" class="btn btn-secondary">
-                                <i class="fas fa-redo"></i> Reset Filter
-                            </a>
-                        </div>
-                    </div>
-                </form>
+                    </form>
+                </div>
             </div>
         </div>
 
@@ -164,7 +172,7 @@
                 @endif
                 @if (request('location_id'))
                     <span class="badge badge-primary">
-                        Lokasi: {{ $locations->firstWhere('id', request('location_id'))->locationname ?? '-' }}
+                        Lokasi: {{ $locations->firstWhere('id', request('location_id'))->locationName ?? '-' }}
                     </span>
                 @endif
                 @if (request('status'))
@@ -207,17 +215,6 @@
             </div>
         @endif
 
-        <div class="d-flex justify-content-end mb-3 gap-2">
-            <button id="toggleFilters" class="btn btn-light">
-                <i class="fas fa-chevron-down"></i> Toggle Filter
-            </button>
-
-            <a href="{{ route('admin.report.print', request()->query()) }}" target="_blank"
-                class="btn btn-outline-primary">
-                <i class="fas fa-print"></i> Print Laporan
-            </a>
-        </div>
-
         {{-- Tabel Data --}}
         <div class="card">
             <div class="card-body">
@@ -226,7 +223,8 @@
                         <thead class="thead-dark">
                             <tr>
                                 <th>No</th>
-                                <th>Nama Produk</th>
+                                <th>Nama Aset</th>
+                                <th>Tanggal</th>
                                 <th>Kategori</th>
                                 <th>Lokasi</th>
                                 <th>Status</th>
@@ -237,14 +235,15 @@
                                 <tr>
                                     <td>{{ $products->firstItem() + $index }}</td>
                                     <td>{{ $product->name }}</td>
+                                    <td>{{ TanggalID($product->date_product_add ?? $product->created_at) }}</td>
                                     <td>
                                         <span class="badge badge-info">
                                             {{ $product->category->name ?? '-' }}
                                         </span>
                                     </td>
                                     <td>
-                                        <span class="badge badge-secondary">
-                                            {{ $product->location->name ?? '-' }}
+                                        <span class="badge badge-info">
+                                            {{ $product->location->locationName ?? '-' }}
                                         </span>
                                     </td>
                                     <td>
@@ -272,7 +271,7 @@
 
                 {{-- Pagination --}}
                 <div class="mt-3">
-                    {{ $products->links() }}
+                    {{ $products->links('vendor.pagination.bootstrap-5') }}
                 </div>
             </div>
         </div>
@@ -281,45 +280,70 @@
     @push('styles')
         <style>
             .card {
-                box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+                box-shadow: 0 0 12px rgba(0, 0, 0, 0.08);
                 border: none;
-                border-radius: 8px;
+                border-radius: 12px;
             }
 
             .card-header {
                 background-color: #f8f9fa;
-                border-bottom: 2px solid #dee2e6;
+                border-bottom: 1px solid #dee2e6;
+            }
+
+            .filter-card {
+                background: #ffffff;
+                border: 1px solid #e8ebef;
+            }
+
+            .filter-card .form-label {
+                font-size: 0.85rem;
+                font-weight: 600;
+                color: #4f5d75;
+            }
+
+            .filter-card .form-control {
+                min-height: calc(1.5em + 0.75rem + 2px);
+                border-radius: 0.5rem;
+            }
+
+            .filter-card .btn {
+                min-height: 40px;
+            }
+
+            .table thead th {
+                border-bottom-width: 2px;
+            }
+
+            .alert-info {
+                background-color: #eef6ff;
+                border-color: #d5e6ff;
             }
         </style>
     @endpush
 
     @push('scripts')
         <script>
-            // Toggle custom date range
-            document.getElementById('date_filter').addEventListener('change', function() {
-                const customDateRange = document.getElementById('customDateRange');
-                if (this.value === 'custom') {
-                    customDateRange.style.display = 'flex';
-                } else {
-                    customDateRange.style.display = 'none';
-                    // Clear custom date inputs when not using custom
-                    document.getElementById('start_date').value = '';
-                    document.getElementById('end_date').value = '';
-                }
-            });
-
-            // Auto submit saat filter berubah (opsional)
+            // Auto submit saat filter berubah
             document.addEventListener('DOMContentLoaded', function() {
-                const autoSubmit = false; // Set true untuk auto submit
+                const filterForm = document.getElementById('filterForm');
+                const filterFields = filterForm ? filterForm.querySelectorAll('select, input[type="date"]') : [];
+                const filterToggle = document.querySelector(
+                    '[data-bs-toggle="collapse"][data-bs-target="#filterContent"]');
+                const filterContent = document.getElementById('filterContent');
 
-                if (autoSubmit) {
-                    const selects = document.querySelectorAll('#filterForm select');
-                    selects.forEach(select => {
-                        select.addEventListener('change', function() {
-                            if (this.id !== 'date_filter' || this.value !== 'custom') {
-                                document.getElementById('filterForm').submit();
-                            }
-                        });
+                filterFields.forEach(field => {
+                    field.addEventListener('change', function() {
+                        if (filterForm) {
+                            filterForm.submit();
+                        }
+                    });
+                });
+
+                if (filterToggle && filterContent && typeof bootstrap === 'undefined') {
+                    filterToggle.addEventListener('click', function() {
+                        filterContent.classList.toggle('show');
+                        filterContent.style.display = filterContent.classList.contains('show') ? 'block' :
+                            'none';
                     });
                 }
             });

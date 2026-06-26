@@ -51,7 +51,23 @@
 
                         </div>
                         <div class="row">
-                            <div class="col-4">
+                            <div class="col-3">
+                                <div class="form-group">
+                                    <label for="condition">KONDISI PRODUK</label>
+                                    <select name="condition" id="condition" class="form-control @error('condition') is-invalid @enderror">
+                                        <option value="">--PILIH--</option>
+                                        <option value="rusak_ringan" {{ old('condition', $repair->condition) == 'rusak_ringan' ? 'selected' : '' }}>Rusak Ringan</option>
+                                        <option value="rusak_sedang" {{ old('condition', $repair->condition) == 'rusak_sedang' ? 'selected' : '' }}>Rusak Sedang</option>
+                                        <option value="rusak_berat" {{ old('condition', $repair->condition) == 'rusak_berat' ? 'selected' : '' }}>Rusak Berat</option>
+                                    </select>
+                                    @error('condition')
+                                        <div class="invalid-feedback" style="display: block">
+                                            {{ $message }}
+                                        </div>
+                                    @enderror
+                                </div>
+                            </div>
+                            <div class="col-3">
                                 <div class="form-group">
                                     <label for="password">DIPERBAHARUI OLEH</label>
                                     <input name="repaired_by" id="" cols="30" rows="5"
@@ -65,7 +81,7 @@
                                     @enderror
                                 </div>
                             </div>
-                            <div class="col-4">
+                            <div class="col-3">
                                 <div class="form-group">
                                     <label for="description">KETERANGAN</label>
                                     <textarea name="description" id="description" cols="30" rows="5"
@@ -78,7 +94,7 @@
                                 </div>
                             </div>
 
-                            <div class="col-4">
+                            <div class="col-3">
                                 <div class="form-group">
                                     <label for="email2">DOKUMEN SERAH TERIMA</label>
                                     <input type="file" name="document" class="form-control" accept="application/pdf">

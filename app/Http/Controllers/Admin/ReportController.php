@@ -26,9 +26,20 @@ class ReportController extends Controller
         }
 
         // Filter lokasi
+        // if ($request->filled('location_id')) {
+        //     $query->whereHas('location', function ($query) use ($request) {
+        //         $query->where('id', $request->location_id);
+        //     });
+        // }
         if ($request->filled('location_id')) {
-            $query->where('location_id', $request->location_id);
-        }
+             $query->whereHas('location', function ($q) use ($request) {
+                 $q->where('id', $request->location_id) ->whereIn('id', function ($sub) {
+                    $sub->selectRaw('MAX(id)')
+                  ->from('locations')
+                  ->groupBy('product_id');
+          });
+    });
+}
 
         // Filter status
         if ($request->filled('status')) {
@@ -82,7 +93,9 @@ class ReportController extends Controller
         }
 
         if ($request->filled('location_id')) {
-            $summaryQuery->where('location_id', $request->location_id);
+            $summaryQuery->whereHas('location', function ($query) use ($request) {
+                $query->where('id', $request->location_id);
+            });
         }
 
         if ($request->filled('status')) {
@@ -130,7 +143,7 @@ class ReportController extends Controller
 
         // Data dropdown
         $categories = Category::orderBy('name')->get();
-        $locations = Locations::orderBy('locationname')->get();
+        $locations = Locations::orderBy('locationName')->get();
 
         return view('admin.report.index', compact(
             'products',
@@ -151,7 +164,9 @@ class ReportController extends Controller
         }
 
         if ($request->filled('location_id')) {
-            $query->where('location_id', $request->location_id);
+            $query->whereHas('location', function ($query) use ($request) {
+                $query->where('id', $request->location_id);
+            });
         }
 
         if ($request->filled('status')) {
@@ -198,7 +213,10 @@ class ReportController extends Controller
         $active = $reports->where('status', 'active')->count();
         $expired = $reports->where('status', 'expired')->count();
 
-        return view('admin.report.print', compact('reports', 'total', 'active', 'expired'));
+        $categories = Category::orderBy('name')->get();
+        $locations = Locations::orderBy('locationName')->get();
+
+        return view('admin.report.print', compact('reports', 'total', 'active', 'expired', 'categories', 'locations'));
     }
 
     // CSV export removed per user request

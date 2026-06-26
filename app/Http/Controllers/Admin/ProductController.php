@@ -39,10 +39,12 @@ class ProductController extends Controller
 
     public function index()
     {
-        $products = Product::oldest()->when(request()->q, function ($products) {
-            $products = $products->where('name', 'like', '%'.request()->q.'%');
-
-        })->paginate(10);
+        $products = Product::oldest()
+            ->when(request()->q, function ($products) {
+                return $products->where('name', 'like', '%'.request()->q.'%');
+            })
+            ->paginate(10)
+            ->appends(request()->only('q'));
 
         return view('admin.product.index', compact('products'));
     }
@@ -106,20 +108,16 @@ class ProductController extends Controller
         $this->validate($request, [
             'name' => 'required',
             'category_id' => 'required',
-            'expiration_date' => ['required', 'date', 'after:today'],
             'status' => 'required',
-        ], [
-            'expiration_date.after' => 'Tanggal harus lebih dari hari ini.',
         ]);
 
         $product = Product::findOrFail($product->id);
-        if ($request->file('image') == '') {
+        if (! $request->hasFile('image')) {
             $product->update([
                 'product_code' => $request->input('product_code'),
                 'name' => $request->input('name'),
                 'category_id' => $request->input('category_id'),
                 'user_id' => auth()->user()->id,
-                'expiration_date' => $request->input('expiration_date'),
                 'status' => $request->input('status'),
                 'price' => $request->input('price'),
             ]);
@@ -136,7 +134,6 @@ class ProductController extends Controller
                 'name' => $request->input('name'),
                 'category_id' => $request->input('category_id'),
                 'user_id' => auth()->user()->id,
-                'expiration_date' => $request->input('expiration_date'),
                 'status' => $request->input('status'),
                 'price' => $request->input('price'),
             ]);

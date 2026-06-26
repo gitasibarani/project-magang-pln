@@ -27,7 +27,7 @@
                 <thead>
                     <tr>
                         <th scope="col" style="text-align: center;width: 10%">No</th>
-                        <th scope="col" style="width: 50%">IMAGE</th>
+                        <th scope="col" style="width: 50%">GAMBAR</th>
                         <th scope="col">NAMA KATEGORI</th>
                         <th scope="col"></th>
                     </tr>

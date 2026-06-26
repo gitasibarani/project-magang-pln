@@ -234,6 +234,11 @@
 
 <body>
     <div class="container">
+        @php
+            $categories = $categories ?? collect();
+            $locations = $locations ?? collect();
+        @endphp
+
         <div class="no-print" style="text-align: right; margin-bottom: 20px;">
             <button class="btn-print" onclick="window.print()">🖨️</button>
         </div>
@@ -244,7 +249,7 @@
         </div>
 
         {{-- Ringkasan --}}
-        <div class="summary">
+        {{-- <div class="summary">
             <div class="summary-card">
                 <h5>Total Aset</h5>
                 <h3>{{ $total }}</h3>
@@ -257,7 +262,7 @@
                 <h5>Aset Expired</h5>
                 <h3>{{ $expired }}</h3>
             </div>
-        </div>
+        </div> --}}
 
         {{-- Info Filter Aktif --}}
         @if (request()->hasAny(['category_id', 'location_id', 'status', 'date_filter', 'start_date', 'end_date']))
@@ -271,7 +276,7 @@
                     @endif
                     @if (request('location_id'))
                         <span class="badge">
-                            Lokasi: {{ $locations->firstWhere('id', request('location_id'))->name ?? '-' }}
+                            Lokasi: {{ $locations->firstWhere('id', request('location_id'))->locationName ?? '-' }}
                         </span>
                     @endif
                     @if (request('status'))
@@ -321,7 +326,8 @@
                 <thead>
                     <tr>
                         <th>No</th>
-                        <th>Nama Produk</th>
+                        <th>Nama Aset</th>
+                        <th>Tanggal</th>
                         <th>Kategori</th>
                         <th>Lokasi</th>
                         <th>Status</th>
@@ -332,8 +338,9 @@
                         <tr>
                             <td>{{ $loop->iteration }}</td>
                             <td>{{ $report->name }}</td>
+                            <td>{{ TanggalID($report->date_product_add ?? $report->created_at) }}</td>
                             <td>{{ $report->category->name ?? '-' }}</td>
-                            <td>{{ $report->location->name ?? '-' }}</td>
+                            <td>{{ $report->location->locationName ?? '-' }}</td>
                             <td>
                                 @if ($report->status == 'active')
                                     <span class="badge badge-success">Aktif</span>

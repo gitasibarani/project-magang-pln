@@ -33,51 +33,32 @@ Route::prefix('admin')->group(function () {
         // employees
         Route::resource('/employee', App\Http\Controllers\Admin\EmployeeController::class, ['except' => 'show', 'as' => 'admin']);
         // products
+        Route::resource('/product', App\Http\Controllers\Admin\ProductController::class, ['except' => 'show', 'as' => 'admin']);
+        // perpanjangan aset
+        Route::resource('/perpanjangan', App\Http\Controllers\Admin\PerpanjanganController::class, [ 'except' => 'show', 'as' => 'admin', ]);
+
         // product import (place before resource to avoid conflict with /product/{product})
         Route::get('/product/import', [App\Http\Controllers\Admin\ProductController::class, 'showImportForm'])->name('admin.product.import');
         Route::post('/product/import', [App\Http\Controllers\Admin\ProductController::class, 'importProcess'])->name('admin.product.import.process');
         Route::get('/product/import/template', [App\Http\Controllers\Admin\ProductController::class, 'downloadTemplate'])->name('admin.product.import.template');
-
-        Route::resource('/product', App\Http\Controllers\Admin\ProductController::class, ['except' => 'show', 'as' => 'admin']);
         // print Qr
         Route::get('/product/{product}/print', [App\Http\Controllers\Admin\ProductController::class, 'print'])->name('admin.product.print');
-        // tampilkan hasil scan QR
+        // show scan QR
         Route::get('/product/{id}/qrshow', [App\Http\Controllers\Admin\ProductController::class, 'qrshow'])->name('admin.product.qrshow');
-        // Hasil scan QR
+        // hasil scan QR
         Route::get('/scan', [ScanController::class, 'show'])->name('scan.show');
         // Detail
         Route::get('/product/{id}', [ProductController::class, 'show'])->name('admin.product.show');
-
-
         // reports
-        Route::get('/report', [App\Http\Controllers\Admin\ReportController::class, 'index'])
-            ->name('admin.report.index');
-
-        Route::get('/report/print', [App\Http\Controllers\Admin\ReportController::class, 'print'])
-            ->name('admin.report.print');
-
-        // perpanjangan aset
-        Route::resource('/perpanjangan', App\Http\Controllers\Admin\PerpanjanganController::class, [
-            'except' => 'show',
-            'as' => 'admin', ]);
-
+        Route::get('/report', [App\Http\Controllers\Admin\ReportController::class, 'index']) ->name('admin.report.index');
+        Route::get('/report/print', [App\Http\Controllers\Admin\ReportController::class, 'print']) ->name('admin.report.print');
         // notifikasi
-        Route::get('/admin/notifications/fetch', [NotificationController::class, 'fetch'])
-            ->name('admin.notifications.fetch');
-
-        Route::get('/notifications', [NotificationController::class, 'index'])
-            ->name('admin.notifications.index');
-
-        Route::post('/notifications', [NotificationController::class, 'store'])
-            ->name('admin.notifications.store');
-
+        Route::get('/notifications/fetch', [NotificationController::class, 'fetch']) ->name('admin.notifications.fetch');
+        Route::get('/notifications', [NotificationController::class, 'index']) ->name('admin.notifications.index');
+        Route::post('/notifications', [NotificationController::class, 'store']) ->name('admin.notifications.store');
         // Mark all unread notifications as read (AJAX)
-        Route::post('/notifications/read-all', [NotificationController::class, 'markAllAsRead'])
-            ->name('admin.notifications.read_all');
-
-        Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])
-            ->name('admin.notifications.read');
-
+        Route::post('/notifications/read-all', [NotificationController::class, 'markAllAsRead']) ->name('admin.notifications.read_all');
+        Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead']) ->name('admin.notifications.read');
 
     });
 });

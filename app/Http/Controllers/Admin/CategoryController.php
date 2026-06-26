@@ -39,7 +39,7 @@ class CategoryController extends Controller
         ]);
 
         $image = $request->file('image');
-        $image->storeAs('categories', $image->hashName(), 'public');
+        $image->storeAs('categories', $image->hashName(), 'public_direct');
 
         $category = Category::create([
             'name' => $request->input('name'),

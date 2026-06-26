@@ -7,6 +7,8 @@ use App\Models\Repair;
 use Illuminate\Http\Request;
 use App\Models\Product;
 use App\Models\Employee;
+use App\Models\Alert;
+use Illuminate\Support\Facades\Storage;
 
 
 class RepairController extends Controller
@@ -38,6 +40,7 @@ class RepairController extends Controller
     {
         $this->validate($request, [
             'product_id' => 'required',
+           // 'condition' => 'required',
             'repaired_date' => 'required',
             'repaired_by' => 'required',
             'description' => 'required',
@@ -54,21 +57,32 @@ class RepairController extends Controller
 
         $repair = Repair::create([
             'product_id' => $request->input('product_id'),
+           // 'condition' => $request->input('condition'),
             'repaired_date' => $request->input('repaired_date'),
             'repaired_by' => $request->input('repaired_by'),
             'description' => $request->input('description'),
             'document' => $fileName->hashName(),
         ]);
 
-        // if ($request->repaired_date < $products->date_product_add) {
-        //     return back()->withErrors(['repaired_date' => 'Tanggal perbaikan tidak boleh lebih awal dari tanggal masuk barang.']);
-        // }
+        if ($request->condition === 'rusak_ringan') {
+
+             $total = Repair::where('product_id', $request->product_id)
+             ->count();
+
+             if ($total == 5) {
+                 Alert::create([
+                     'product_id' => $request->product_id,
+                     'alert_type' => 'PERHATIAN KHUSUS',
+                     'message' => 'Produk dengan ID ' . $request->input('product_id') . ' membutuhkan perhatian karena mengalami gangguan 5 kali.',
+                     'status' => 'active',
+                 ]);
+             }
+        }
 
         if ($repair) {
-            //redirect dengan pesan sukses
             return redirect()->route('admin.repair.index')->with(['success' => 'Data Berhasil Disimpan!']);
         } else {
-            //redirect dengan pesan error
+
             return redirect()->route('admin.repair.index')->with(['error' => 'Data Gagal Disimpan!']);
         }
     }
@@ -91,9 +105,8 @@ class RepairController extends Controller
         ]);
 
         $repair = Repair::findOrFail($repair->id);
-
-        if ($request->hasFile('document') == "") {
-             $this->validate($request, [
+        if ($request->hasFile('document')) {
+            $this->validate($request, [
                 'document' => 'required|file|mimes:pdf|max:3600',
             ], [
                 'document.required' => 'File PDF wajib diunggah.',
@@ -101,27 +114,24 @@ class RepairController extends Controller
                 'document.max' => 'Ukuran file maksimal 2MB.'
             ]);
 
-            \Storage::disk('public')->delete('repairs/' . basename($repair->document));
+            Storage::disk('public')->delete('repairs/' . basename($repair->document));
 
             $fileName = $request->file('document');
-            //Storage::disk('public')->delete('repair/' . basename($repair->document));
             $fileName->storeAs('repairs', $fileName->hashName(), 'public');
-            //$request->file('document')->storeAs('repairs', fileName->hasName(), 'public');
 
             $repair->update([
-            'product_id' => $request->input('product_id'),
-            'repaired_date' => $request->input('repaired_date'),
-            'repaired_by' => $request->input('repaired_by'),
-            'description' => $request->input('description'),
-            'document' => $fileName->hashName(),
+                'product_id' => $request->input('product_id'),
+                'repaired_date' => $request->input('repaired_date'),
+                'repaired_by' => $request->input('repaired_by'),
+                'description' => $request->input('description'),
+                'document' => $fileName->hashName(),
             ]);
         } else {
             $repair->update([
-            'product_id' => $request->input('product_id'),
-            'repaired_date' => $request->input('repaired_date'),
-            'repaired_by' => $request->input('repaired_by'),
-            'description' => $request->input('description'),
-            //'document' => $fileName->hashName(),
+                'product_id' => $request->input('product_id'),
+                'repaired_date' => $request->input('repaired_date'),
+                'repaired_by' => $request->input('repaired_by'),
+                'description' => $request->input('description'),
             ]);
         }
 
@@ -136,7 +146,7 @@ class RepairController extends Controller
      public function destroy($id)
     {
         $repair = Repair::findOrFail($id);
-        if ($repair->document && Storage::disk('public')->exits('repairs/' . basename($repair->document))){
+        if ($repair->document && Storage::disk('public')->exists('repairs/' . basename($repair->document))){
             Storage::disk('public')->delete('repairs/'. basename($repair->document));
         }
 

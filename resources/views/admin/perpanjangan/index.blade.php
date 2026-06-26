@@ -1,60 +1,103 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="container">
-        <h4>Daftar Perpanjangan Aset</h4>
+    <div class="card">
+        <div class="card-header">
+            <form action="{{ route('admin.perpanjangan.index') }}" method="GET">
+                <div class="form-group">
+                    <div class="input-group mb-3">
+                        @can('perpanjangan.create')
+                            <div class="input-group-prepend">
+                                <a href="{{ route('admin.perpanjangan.create') }}" class="btn btn-primary"
+                                    style="padding-top: 10px;"><i class="fa fa-plus-circle"></i> TAMBAH</a>
+                            </div>
+                        @endcan
+                        <input type="text" class="form-control" name="q"
+                            placeholder="cari berdasarkan nama perpanjangan">
+                        <div class="input-group-append">
+                            <button type="submit" class="btn btn-primary"><i class="fa fa-search"></i> CARI
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-head-bg-success table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col" style="text-align: center;width: 10%">NO</th>
+                            <th scope="col">KODE</th>
+                            <th scope="col">NAMA BARANG</th>
+                            <th scope="col">KATEGORI</th>
+                            {{-- <th scope="col">DIAJUKAN OLEH</th> --}}
+                            <th scope="col">TANGGAL PENGAJUAN</th>
+                            <th scope="col">DOKUMEN PERPANJANGAN</th>
+                            <th scope="col">AKSI</th>
+                            <th scope="col"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($perpanjangans as $no => $perpanjangan)
+                            <tr>
+                                <td style="text-align: center;width: 10%">
+                                    {{ ++$no + ($perpanjangans->currentPage() - 1) * $perpanjangans->perPage() }}</td>
+                                <td>{{ $perpanjangan->product->product_code }}</td>
+                                <td>{{ $perpanjangan->product->name }}</td>
+                                <td>{{ $perpanjangan->product->category->name }}</td>
+                                {{-- <td>{{ $perpanjangan->repaired_by }}</td> --}}
+                                <td>{{ $perpanjangan->tanggal_pengajuan->format('d-m-Y H:i') }}</td>
+                                <td>{{ $perpanjangan->document }}
+                                    <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal"
+                                        data-bs-target="#pdfModal">
+                                        Lihat Dokumen
+                                    </button>
+                                    <div class="modal fade" id="pdfModal" tabindex="-1" aria-labelledby="pdfModalLabel"
+                                        aria-hidden="true">
+                                        <div class="modal-dialog modal-xl"> <!-- ukuran besar -->
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title" id="pdfModalLabel">Pratinjau Dokumen
+                                                        Perpanjangan</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                        aria-label="Tutup"></button>
+                                                </div>
+                                                <div class="modal-body">
+                                                    <iframe
+                                                        src="{{ asset('/storage/perpanjangan/' . $perpanjangan->document) }}"
+                                                        width="100%" height="600px" style="border: none;"></iframe>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    @can('perpanjangan.edit')
+                                        <a href="{{ route('admin.perpanjangan.edit', $perpanjangan->id) }}"
+                                            class="btn btn-sm btn-primary">
+                                            <i class="fa fa-pencil-alt"></i>
+                                        </a>
+                                    @endcan
 
-        <a href="{{ route('admin.perpanjangan.create') }}" class="btn btn-primary mb-3">+ Ajukan Perpanjangan</a>
-
-        @if (session('success'))
-            <div class="alert alert-success">{{ session('success') }}</div>
-        @endif
-
-        <table class="table table-bordered table-striped">
-            <thead>
-                <tr>
-                    <th>No</th>
-                    <th>Kode</th>
-                    <th>Produk</th>
-                    <th>Kategori</th>
-                    <th>Pengaju</th>
-                    <th>Tanggal Pengajuan</th>
-                    <th>Aksi</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach ($perpanjangans as $no => $p)
-                    <tr>
-                        <td style="text-align: center">
-                            {{ ++$no + ($perpanjangans->currentPage() - 1) * $perpanjangans->perPage() }}
-                        </td>
-                        <td>{{ $p->kode_perpanjangan }}</td>
-                        <td>{{ $p->product->name }}</td>
-                        <td> {{ $p->product->category->name }} </td>
-                        <td>{{ $p->user->name }}</td>
-                        <td>{{ $p->tanggal_pengajuan->format('d-m-Y H:i') }}</td>
-                        <td>
-                            {{-- @can('perpanjangan.edit')
-                                <a href="{{ route('admin.perpanjangan.edit', $p->id) }}" class="btn btn-sm btn-primary">
-                                    <i class="fa fa-pencil-alt"></i>
-                                </a>
-                            @endcan --}}
-
-                            @can('perpanjangan.delete')
-                                <button onClick="Delete(this.id)" class="btn btn-sm btn-danger" id="{{ $p->id }}">
-                                    <i class="fa fa-trash"></i>
-                                </button>
-                            @endcan
-
-
-                        </td>
-                    </tr>
-                @endforeach
-            </tbody>
-        </table>
-
-        {{ $perpanjangans->links() }}
+                                    @can('products.delete')
+                                        <button onClick="Delete(this.id)" class="btn btn-sm btn-danger"
+                                            id="{{ $perpanjangan->id }}">
+                                            <i class="fa fa-trash"></i>
+                                        </button>
+                                    @endcan
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+            <div style="text-align: center">
+                {{ $perpanjangans->links('vendor.pagination.bootstrap-5') }}
+            </div>
+        </div>
     </div>
+
 
     <script>
         //ajax delete
@@ -76,7 +119,7 @@
 
                     //ajax delete
                     jQuery.ajax({
-                        url: "/admin/perpanjangan/" + id,
+                        url: "/admin/repair/" + id,
                         data: {
                             "id": id,
                             "_token": token

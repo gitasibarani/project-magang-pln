@@ -30,7 +30,7 @@
                             <th scope="col" style="text-align: center;width: 10%">NO</th>
                             <th scope="col">KODE</th>
                             <th scope="col">NAMA BARANG</th>
-                            <th scope="col">TGL PERBAHARUAN</th>
+                            <th scope="col">TANGGAL PEMBAHARUAN</th>
                             <th scope="col">DIPERBAHARUI OLEH</th>
                             <th scope="col">KETERANGAN</th>
                             <th scope="col">DOKUMEN SERAH TERIMA</th>
@@ -47,6 +47,7 @@
                                 <td>{{ TanggalID($repair->repaired_date) }}</td>
                                 <td>{{ $repair->repaired_by }}</td>
                                 <td>{{ $repair->description }}</td>
+
                                 <td style="text-align:center">
                                     <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal"
                                         data-bs-target="#pdfModal">

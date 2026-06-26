@@ -1,0 +1,46 @@
+1. Ophar
+ -AC LG 2A01
+-AC LG 2A02
+-Dispenser Saken 2D05
+
+2. Pengadaan
+-AC SHARP 2A06
+-AC SHARP 2A05
+-AC SHARP 2A07
+-AC SHARP 2A08
+-Dispenser SHARP 2D04
+
+3. Engineering
+-AC SHARP 2A11
+-AC SHARP 2A12
+-Dispenser KRIS 2D01
+-Dispenser Miyako 2D02
+-AC SHARP 2A13
+-AC SHARP (LAB)
+
+4. Aula Tondano
+-AC GENERAL 1A08
+-AC LG (BERDIRI) 1A06
+-AC LG (BERDIRI) 1D02
+-AC GENERAL 1A07
+
+5. Ruang Kaca
+-AC SHARP 1A05
+
+6. Ruang Kereatif
+-AC SHARP 1A03
+
+7. K3
+-AC SHARP 1A01
+-Dispenser SANKEN 1D01
+
+8. Dekat tangga
+-Dispenser Miyako 1D03
+-Dispenser Kriss 1D04
+
+9. Keuangan
+-Dispenser Sanken 1D05
+-AC SHARP 1A02
+
+10. Ruangan Pak Ferry
+-AC SHARP 1A04

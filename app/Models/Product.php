@@ -9,6 +9,11 @@ class Product extends Model
 {
     protected $guarded = [];
 
+    protected $casts = [
+        'date_product_add' => 'datetime',
+        'expiration_date' => 'datetime',
+    ];
+
     protected function image(): Attribute
     {
         return Attribute::make(
@@ -18,7 +23,8 @@ class Product extends Model
 
     public function location()
     {
-        return $this->belongsTo(Locations::class);
+        return $this->hasOne(Locations::class, 'product_id', 'id') ->orderByDesc('distributionDate');
+    // return $this->hasOne(Locations::class, 'product_id', 'id')->latestOfMany('distributionDate');
     }
 
     public function category()

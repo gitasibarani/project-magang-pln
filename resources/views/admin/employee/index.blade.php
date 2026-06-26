@@ -27,7 +27,7 @@
                 <thead>
                     <tr>
                         <th scope="col" style="text-align: center;width: 10%">NO</th>
-                        <th scope="col" style="text-align: center;width: 10%">IMAGE</th>
+                        <th scope="col" style="text-align: center;width: 10%">GAMBAR</th>
                         <th scope="col">NO PEGAWAI</th>
                         <th scope="col">NAMA PEGAWAI</th>
                         <th scope="col">JENIS KELAMIN</th>

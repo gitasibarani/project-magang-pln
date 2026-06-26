@@ -66,7 +66,8 @@
                                     <label for="email2">EXPIRED BARANG</label>
                                     <input type="date" name="expiration_date"
                                         class="form-control @error('expiration_date') is-invalid @enderror"
-                                        value="{{ old('expiration_date', $product->expiration_date) }}" readonly>
+                                        value="{{ old('expiration_date', optional($product->expiration_date)->format('Y-m-d')) }}"
+                                        readonly>
                                     @error('expiration_date')
                                         <div class="invalid-feedback" style="display: block">
                                             {{ $message }}
